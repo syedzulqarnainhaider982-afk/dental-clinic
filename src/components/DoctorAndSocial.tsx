@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import { Star, ArrowRight } from "lucide-react";
 
+import BeforeAfterSlider from "./BeforeAfterSlider";
+
 const testimonials = [
   { name: "Sarah Jenkins", role: "Model", text: "The veneers look completely natural. The entire process was painless and the luxury feel of the clinic is unmatched in NYC." },
   { name: "Michael T.", role: "CEO", text: "Zero wait times and top-tier professionalism. This is how modern dentistry should be done. Highly recommended." },
@@ -22,7 +24,7 @@ export default function DoctorAndSocial() {
             className="relative"
           >
             <div className="aspect-[3/4] rounded-[3rem] overflow-hidden shadow-2xl relative z-10">
-              <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=1000&auto=format&fit=crop" alt="Dr. John Smith" className="w-full h-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1000&q=80" alt="Dr. James Anderson" className="w-full h-full object-cover" />
             </div>
             <div className="absolute -bottom-8 -right-8 w-64 h-64 bg-primary/10 rounded-full blur-[50px] z-0"></div>
           </motion.div>
@@ -56,29 +58,23 @@ export default function DoctorAndSocial() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-foreground mb-4">Transformations</h2>
-            <p className="text-muted-foreground">Real patients. Real results.</p>
+            <p className="text-muted-foreground">Slide to see the real results of our premium treatments.</p>
           </div>
           
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid lg:grid-cols-2 gap-10">
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="relative rounded-3xl overflow-hidden group aspect-video"
+              className="flex flex-col gap-4"
             >
-              <div className="absolute inset-0 flex">
-                <div className="w-1/2 bg-gray-200 border-r-4 border-white relative">
-                  <div className="absolute top-4 left-4 bg-black/50 text-white text-xs px-2 py-1 rounded backdrop-blur-sm z-10">Before</div>
-                  <img src="https://images.unsplash.com/photo-1590650046549-0630730d0ee8?q=80&w=500&auto=format&fit=crop" alt="Before" className="w-full h-full object-cover grayscale opacity-80" />
-                </div>
-                <div className="w-1/2 bg-gray-100 relative">
-                  <div className="absolute top-4 right-4 bg-primary/90 text-white text-xs px-2 py-1 rounded backdrop-blur-sm z-10">After</div>
-                  <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=500&auto=format&fit=crop" alt="After" className="w-full h-full object-cover" />
-                </div>
-              </div>
-              <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <span className="bg-white text-foreground font-medium px-4 py-2 rounded-full text-sm">Veneers Treatment</span>
-              </div>
+              <BeforeAfterSlider 
+                beforeImage="/teeth_1_before.png"
+                afterImage="/perfect_teeth.png"
+                labelBefore="Before (Stained)"
+                labelAfter="After (Veneers)"
+              />
+              <h3 className="text-xl font-bold text-center">Porcelain Veneers</h3>
             </motion.div>
             
             <motion.div 
@@ -86,21 +82,15 @@ export default function DoctorAndSocial() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="relative rounded-3xl overflow-hidden group aspect-video"
+              className="flex flex-col gap-4"
             >
-              <div className="absolute inset-0 flex">
-                <div className="w-1/2 bg-gray-200 border-r-4 border-white relative">
-                  <div className="absolute top-4 left-4 bg-black/50 text-white text-xs px-2 py-1 rounded backdrop-blur-sm z-10">Before</div>
-                  <img src="https://images.unsplash.com/photo-1590650046549-0630730d0ee8?q=80&w=500&auto=format&fit=crop" alt="Before" className="w-full h-full object-cover grayscale opacity-80" />
-                </div>
-                <div className="w-1/2 bg-gray-100 relative">
-                  <div className="absolute top-4 right-4 bg-primary/90 text-white text-xs px-2 py-1 rounded backdrop-blur-sm z-10">After</div>
-                  <img src="https://images.unsplash.com/photo-1533682805518-48d1f5b8cc3a?q=80&w=500&auto=format&fit=crop" alt="After" className="w-full h-full object-cover" />
-                </div>
-              </div>
-              <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <span className="bg-white text-foreground font-medium px-4 py-2 rounded-full text-sm">Teeth Whitening</span>
-              </div>
+              <BeforeAfterSlider 
+                beforeImage="/teeth_2_before.png"
+                afterImage="/teeth_2_after.png"
+                labelBefore="Before (Discolored)"
+                labelAfter="After (Whitening)"
+              />
+              <h3 className="text-xl font-bold text-center">Premium Teeth Whitening</h3>
             </motion.div>
           </div>
         </div>

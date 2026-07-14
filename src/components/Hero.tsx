@@ -22,20 +22,20 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-6 border border-primary/20 shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C5A059]/10 text-[#C5A059] text-sm font-semibold mb-6 border border-[#C5A059]/20 shadow-sm uppercase tracking-widest"
           >
-            <span className="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
-            #1 Rated Dental Clinic in New York
+            <span className="flex h-2 w-2 rounded-full bg-[#C5A059] animate-pulse"></span>
+            #1 Rated Luxury Dental Spa
           </motion.div>
           
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-            className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground leading-[1.1] mb-6"
+            className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.1] mb-6 font-serif"
           >
             Exceptional Care for Your <br/>
-            <span className="text-gradient">Perfect Smile.</span>
+            <span className="text-gold-gradient italic font-light">Perfect Smile.</span>
           </motion.h1>
           
           <motion.p 
@@ -53,12 +53,12 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
             className="flex flex-col sm:flex-row gap-4"
           >
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 h-14 text-base shadow-xl shadow-primary/25 group">
+            <Button size="lg" className="bg-gold-gradient hover:opacity-90 text-white rounded-none px-8 h-14 text-base shadow-xl shadow-[#C5A059]/20 group uppercase tracking-widest font-semibold border-none">
               Book Appointment
               <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Button>
-            <Button size="lg" variant="outline" className="rounded-full px-8 h-14 text-base border-gray-300 hover:bg-gray-50">
-              View Our Services
+            <Button size="lg" variant="outline" className="rounded-none px-8 h-14 text-base border-[#C5A059] text-[#C5A059] hover:bg-[#C5A059]/5 uppercase tracking-widest font-semibold">
+              Our Services
             </Button>
           </motion.div>
 
